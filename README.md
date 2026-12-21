@@ -1,5 +1,11 @@
 # Stock Data Repository
 
+> **Retired (2026-12-21).** The stock screener is no longer running. The Unraid
+> containers are stopped with `scripts/retire-unraid.sh`; the database and raw SEC
+> archives are kept in place and still covered by the appdata backup. The deploy
+> script refuses to start the stack unless `STOCK_REPO_FORCE_DEPLOY=1` is set. Bring it
+> back with `sh scripts/retire-unraid.sh --resume`.
+
 An authoritative data repository for U.S. equity research. It ingests:
 
 - Massive reference data and adjusted daily OHLCV bars

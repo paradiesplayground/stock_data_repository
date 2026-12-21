@@ -1,5 +1,12 @@
 # Codex handoff — Stock Data Repository — through September 18, 2026
 
+## 2026-12-21 — Stock screener retired
+
+- **Decision:** The stock trading idea is parked. Nothing is deleted: the database, SEC archives and code stay as they are so it can come back later.
+- **Implemented:** `scripts/retire-unraid.sh` stops the whole Compose project (tunnel, MCP, API, worker, PostgreSQL) and leaves the data directory alone; `--resume` starts it again. `scripts/update-unraid.sh` now refuses to start the stack unless `STOCK_REPO_FORCE_DEPLOY=1` is set, so a stray deploy can't quietly revive it. The README carries a retired notice.
+- **Related:** The website hides the screener and answers its stock endpoints with "gone"; the Daily Stock Alert scheduled task was already paused in November.
+- **Status:** Retirement script not yet run on the server.
+
 ## 2026-11-13 — API and MCP ports taken off the LAN
 
 - **Why:** A security review of the home server found the API and MCP host ports listening on every network interface. MCP has no login of its own and strategy writes are enabled, and the API was still running with the placeholder bearer token from the example configuration.
