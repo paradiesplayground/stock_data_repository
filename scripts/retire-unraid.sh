@@ -4,8 +4,9 @@
 # Stops every container in the stock_data_repo Compose project (tunnel, MCP, API,
 # worker, PostgreSQL). Containers use `restart: unless-stopped`, so they stay
 # stopped across reboots and the nightly appdata backup. The PostgreSQL files and
-# SEC archives under /mnt/user/appdata/stock-data-repository are left untouched
-# and keep being backed up with the rest of appdata.
+# SEC archives under /mnt/user/appdata/stock-data-repository are left untouched.
+# Note: the nightly appdata backup excludes stock-data-repository/postgres/, so the
+# database itself is not backed up by it.
 #
 # To bring it back: sh scripts/retire-unraid.sh --resume
 set -eu
