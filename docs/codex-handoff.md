@@ -1,5 +1,12 @@
 # Codex handoff — Stock Data Repository — through September 18, 2026
 
+## 2026-12-22 — Deploys clean up their leftover images
+
+- **Implemented:** `scripts/update-unraid.sh` now cleans up after a deploy. It removes the test image, which is only needed while building, and older untagged builds of this project. Images in use and other apps' images are untouched, and a cleanup error does not fail the deploy.
+- **Why:** each deploy left its test image behind as an orphan on the server.
+- **Verified:** the same cleanup commands removed only the test and superseded images in a check with throwaway images on the server. Not run as part of a real deploy, because the stack is retired.
+- **Server housekeeping (owner request):** the leftover test image and Docker's build cache were cleared, so the next build is slower.
+
 ## 2026-12-21 — Stock screener retired
 
 - **Decision:** The stock trading idea is parked. Nothing is deleted: the database, SEC archives and code stay as they are so it can come back later.
